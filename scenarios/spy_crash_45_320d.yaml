@@ -1,0 +1,22 @@
+# SPY: 45%-os esés ~1 hónap (21 keresk. nap) alatt, 320 nap visszaépülés.
+ticker: SPY
+start_price: null
+seed: 8
+start_date: null
+
+calibration:
+  lookback_years: 5
+
+phases:
+  pre_crash_days: 40
+  crash:
+    drop_pct: 45
+    horizon_days: 21      # ~1 naptári hónap kereskedési napokban
+  recovery:
+    days: 320
+  post_recovery_days: 40
+
+jumps:
+  enforce_exact: true
+  bg_intensity: 0.05
+  bg_jump_sigma: 0.02

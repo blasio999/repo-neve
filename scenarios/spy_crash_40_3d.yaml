@@ -1,0 +1,22 @@
+# SPY: 40%-os esés 3 kereskedési nap alatt, 60 nap visszaépülés.
+ticker: SPY
+start_price: null        # null => legutóbbi valós záróár a Yahoo Finance-ről
+seed: 42
+start_date: null         # null => mai naptól indul a pálya
+
+calibration:
+  lookback_years: 5
+
+phases:
+  pre_crash_days: 30      # nyugodt időszak a krízis előtt (keresk. nap)
+  crash:
+    drop_pct: 40          # csúcstól mélypontig esés
+    horizon_days: 3       # ennyi keresk. nap alatt
+  recovery:
+    days: 60              # mélyponttól az eredeti árszint visszaszerzéséig
+  post_recovery_days: 30
+
+jumps:
+  enforce_exact: true     # true => mélyponton pontosan a cél drop_pct
+  bg_intensity: 0.05      # háttér Poisson ugrás-ráta (realizmus)
+  bg_jump_sigma: 0.02     # háttér ugrások log-méretének szórása

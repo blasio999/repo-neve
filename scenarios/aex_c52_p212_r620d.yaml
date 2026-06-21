@@ -1,0 +1,22 @@
+# SPY: 52%-os esés ~6 hónap (122 keresk. nap) alatt, 620 nap visszaépülés.
+ticker: ^AEX
+start_price: null
+seed: 8
+start_date: null
+
+calibration:
+  lookback_years: 5
+
+phases:
+  pre_crash_days: 600
+  crash:
+    drop_pct: 52
+    horizon_days: 212      # ~1 naptári hónap kereskedési napokban
+  recovery:
+    days: 620
+  post_recovery_days: 40
+
+jumps:
+  enforce_exact: true
+  bg_intensity: 0.05
+  bg_jump_sigma: 0.02
